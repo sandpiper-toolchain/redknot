@@ -1675,7 +1675,7 @@ External Setpoint Generation:
 					<Name>xAxis</Name>
 					<AxisPara>
 						<Dynamic Acceleration="100" Deceleration="1000" Jerk="4000"/>
-						<Velo RefSearch="10" RefSync="9" FastManual="250" Fast="904.22" Maximum="904.22"/>
+						<Velo RefSearch="10" RefSync="9" SlowManual="50" FastManual="250" Fast="904.22" Maximum="904.22"/>
 						<OtherSettings AllowMotionCmdToSlave="true" DataPersistence="true"/>
 					</AxisPara>
 					<Encoder Name="Enc" EncType="19">
@@ -1961,7 +1961,7 @@ External Setpoint Generation:
 				<Axis Id="3" CreateSymbols="true" AxisType="1">
 					<Name>xAxisCoupled</Name>
 					<AxisPara>
-						<Dynamic Acceleration="100" Deceleration="1000" Jerk="4000"/>
+						<Dynamic Acceleration="100" Deceleration="2000" Jerk="11.0867"/>
 						<Velo RefSearch="10" RefSync="9.0422" SlowManual="45.211" FastManual="271.266" Fast="904.22" Maximum="904.22"/>
 						<OtherSettings AllowMotionCmdToSlave="true" DataPersistence="true"/>
 					</AxisPara>
@@ -2106,7 +2106,7 @@ External Setpoint Generation:
 					<Name>zAxis</Name>
 					<AxisPara>
 						<Dynamic Acceleration="169.68" Deceleration="8000" Jerk="15000"/>
-						<Velo RefSearch="3" RefSync="3" FastManual="200" Fast="22.605" Maximum="210"/>
+						<Velo RefSearch="3" RefSync="3" SlowManual="50" FastManual="200" Fast="22.605" Maximum="210"/>
 						<OtherSettings AllowMotionCmdToSlave="true" DataPersistence="true"/>
 					</AxisPara>
 					<Encoder Name="Enc" EncType="19">
@@ -2249,7 +2249,7 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{35F1EE57-8B64-404F-9A2B-38524D23373E}" Name="MotionControl" PrjFilePath="MotionControl\MotionControl.plcproj" TmcFilePath="MotionControl\MotionControl.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{E1D7EA54-DD34-E963-F10A-AE3DE2F6B5F7}" TmcPath="MotionControl\MotionControl.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{2F429787-2B6C-1FE4-DF26-3144BFE4B9E4}" TmcPath="MotionControl\MotionControl.tmc">
 					<Name>MotionControl Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="2" AreaNo="1">

@@ -17,7 +17,6 @@
     <Implicit_Jitter_Distribution>{64094cbb-0b4b-47e6-ac10-a054aec75043}</Implicit_Jitter_Distribution>
     <LibraryReferences>{45df7b1c-8a50-48c7-be5a-3d58d9e7cf5f}</LibraryReferences>
     <Released>false</Released>
-    <AllowChecksForLibrary>false</AllowChecksForLibrary>
     <POUsForPropertyAccessIncluded>false</POUsForPropertyAccessIncluded>
     <GlobalVersionStructureIncluded>false</GlobalVersionStructureIncluded>
   </PropertyGroup>

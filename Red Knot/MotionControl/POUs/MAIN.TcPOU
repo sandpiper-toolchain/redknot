@@ -70,8 +70,11 @@ END_IF
 
 GVL_MOTION.ED2008O.ED2008_Output.MDP5001_200_DO_Channel_7_Output	:= GVL_MOTION.Z_BRAKE_OFF;
 
-GVL_MOTION.NextInstruction					:= GVL_MOTION.CurInstruction + 1;
-
+IF GVL_MOTION.CurInstruction < (GVL_MOTION.ScriptEnd - 1) THEN
+	GVL_MOTION.NextInstruction				:= GVL_MOTION.CurInstruction + 1;
+ELSE
+	GVL_MOTION.NextInstruction				:= 0;
+END_IF
 //alternative position read
 //xPos 										:= xAxis.NcToPlc.ActPos;
 
@@ -177,7 +180,7 @@ IF  GVL_MOTION.xOut.PositionOut + GVL_MOTION.CARRIAGE_OFFSETS[0] >= GVL_MOTION.A
 AND GVL_MOTION.xOut.PositionOut + GVL_MOTION.CARRIAGE_OFFSETS[0] <= GVL_MOTION.ActiveBasin.xMax 
 THEN
 	GVL_MOTION.STATUS.xPosOut				:= GVL_MOTION.xOut.PositionOut + GVL_MOTION.CARRIAGE_OFFSETS[0];
-	IF NOT (GVL_MOTION.xCon.Execute_HOME OR GVL_MOTION.EXT_CTR.CMDHOME OR xNearStop) THEN
+	IF NOT (GVL_MOTION.xCon.IsHoming OR xNearStop) THEN
 			GVL_MOTION.xCon.JogMode			:= MC_JOGMODE_STANDARD_FAST;
 		ELSE
 			GVL_MOTION.xCon.JogMode			:= MC_JOGMODE_STANDARD_SLOW;
@@ -198,7 +201,7 @@ THEN
 		basintoggle							:= FALSE;
 	END_IF
 	GVL_MOTION.STATUS.yPosOut				:= GVL_MOTION.yOut.PositionOut + GVL_MOTION.CARRIAGE_OFFSETS[1];
-	IF NOT (GVL_MOTION.yCon.Execute_HOME OR GVL_MOTION.EXT_CTR.CMDHOME OR yNearStop) THEN
+	IF NOT (GVL_MOTION.yCon.IsHoming OR yNearStop) THEN
 			GVL_MOTION.yCon.JogMode			:= MC_JOGMODE_STANDARD_FAST;
 		ELSE
 			GVL_MOTION.yCon.JogMode			:= MC_JOGMODE_STANDARD_SLOW;
@@ -342,10 +345,6 @@ HomeY();
 
 HomeZ();
 
-IF GVL_MOTION.EXT_CTR.CANCEL THEN
-	GVL_MOTION.EXT_CTR.CANCEL				:= FALSE;
-END_IF
-
 IF GVL_MOTION.EXT_CTR.SETXPOS THEN
 	GVL_MOTION.EXT_CTR.SETXPOS				:= FALSE;
 	GVL_MOTION.xCon.SetLocation				:= GVL_MOTION.EXT_CTR.POSX - GVL_MOTION.CARRIAGE_OFFSETS[0];
@@ -418,7 +417,10 @@ ELSE
 	GVL_MOTION.CurInstruction				:= 0;
 	GVL_MOTION.InstructionState				:= 0;
 END_IF
-]]></ST>
+
+IF GVL_MOTION.EXT_CTR.CANCEL THEN
+	GVL_MOTION.EXT_CTR.CANCEL				:= FALSE;
+END_IF]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

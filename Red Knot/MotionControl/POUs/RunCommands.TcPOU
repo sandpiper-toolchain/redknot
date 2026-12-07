@@ -26,7 +26,15 @@ END_VAR
 	GVL_MOTION.xCon.Execute_HALT								:= TRUE;
 	GVL_MOTION.yCon.Execute_HALT								:= TRUE;
 	GVL_MOTION.zCon.Execute_HALT								:= TRUE;
+	GVL_MOTION.xCon.Execute_MABS								:= FALSE;
+	GVL_MOTION.yCon.Execute_MABS								:= FALSE;
+	GVL_MOTION.zCon.Execute_MABS								:= FALSE;
+	GVL_MOTION.xCon.Execute_MREL								:= FALSE;
+	GVL_MOTION.yCon.Execute_MREL								:= FALSE;
+	GVL_MOTION.zCon.Execute_MREL								:= FALSE;	
+	GVL_MOTION.HaltMem 											:= FALSE;
 	GVL_MOTION.CMDRUN_INT										:= FALSE;
+	GVL_MOTION.STATUS.Stop_Int									:= FALSE;
 	GVL_MOTION.CurInstruction									:= 0;			
 ELSE
 
@@ -48,12 +56,14 @@ CASE GVL_MOTION.InstructionState OF
 			GVL_MOTION.yCon.Execute_HALT						:= TRUE;
 			GVL_MOTION.zCon.Execute_HALT						:= TRUE;
 			//GVL_MOTION.EXT_CTR.PAUSE							:= TRUE;
-			GVL_MOTION.TxtBxWaitOK								:= FALSE;	
+			GVL_MOTION.TxtBxWaitOK								:= FALSE;
+			GVL_MOTION.STATUS.Stop_Int							:= TRUE;
 		END_IF
 		
 		IF GVL_MOTION.STOP_INT THEN
 			GVL_MOTION.HaltMem									:= FALSE;
 			GVL_MOTION.TxtBxWaitOK								:= TRUE;
+			GVL_MOTION.STATUS.Stop_Int							:= FALSE;
 			GVL_MOTION.xCon.Execute_HALT						:= FALSE;
 			GVL_MOTION.yCon.Execute_HALT						:= FALSE;
 			GVL_MOTION.zCon.Execute_HALT						:= FALSE;	
@@ -191,7 +201,6 @@ CASE GVL_MOTION.InstructionState OF
 		END_IF	
 	
 	ELSIF GVL_MOTION.Script[GVL_MOTION.CurInstruction].MotionCommand = MotionType.Time_Wait THEN
-		t2(IN := TRUE, PT := GVL_MOTION.Script[GVL_MOTION.CurInstruction].PauseTime);
 		GVL_MOTION.InstructionState 							:= 3;
 		
 	ELSE  
@@ -285,6 +294,7 @@ CASE GVL_MOTION.InstructionState OF
 	
 	3:
 	//state 3: timed pause. 
+	t2(IN := TRUE, PT := GVL_MOTION.Script[GVL_MOTION.CurInstruction].PauseTime);
 	IF GVL_MOTION.STOP_INT THEN
 		GVL_MOTION.STATUS.Stop_Int								:= TRUE; //lamp on
 		hold													:= GVL_MOTION.Script[GVL_MOTION.CurInstruction].PauseTime - t2.ET;

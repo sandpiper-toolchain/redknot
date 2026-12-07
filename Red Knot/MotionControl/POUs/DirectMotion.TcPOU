@@ -14,10 +14,6 @@ END_VAR
     <Implementation>
       <ST><![CDATA[IF GVL_MOTION.EXT_CTR.CANCEL THEN
 	state											:= 0;
-	GVL_MOTION.EXT_CTR.CANCEL						:= FALSE;
-	GVL_MOTION.EXT_CTR.MOVEX						:= FALSE;
-	GVL_MOTION.EXT_CTR.MOVEY						:= FALSE;
-	GVL_MOTION.EXT_CTR.MOVEZ						:= FALSE;
 	fromX											:= FALSE;
 	fromY											:= FALSE;
 	fromZ											:= FALSE;
@@ -28,6 +24,8 @@ END_VAR
 	GVL_MOTION.yCon.Execute_HALT					:= TRUE;
 	GVL_MOTION.zCon.Execute_HALT					:= TRUE;
 	GVL_MOTION.MOVE_PREP							:= FALSE;
+	GVL_MOTION.zCon.DM								:= FALSE;
+	GVL_MOTION.STATUS.Stop_Int						:= FALSE;
 END_IF
 
 CASE state OF
@@ -35,16 +33,19 @@ CASE state OF
 	//timer(IN:=TRUE,PT:=T#15MS); //debounce
 	//IF timer.Q THEN
 		IF GVL_MOTION.EXT_CTR.MOVEX THEN
+			GVL_MOTION.EXT_CTR.MOVEX				:= FALSE;
 			GVL_MOTION.xCon.Execute_HALT			:= FALSE;
 			fromX									:= TRUE;
 			state									:= 2;
 			
-		ELSIF GVL_MOTION.EXT_CTR.MOVEY THEN 	
+		ELSIF GVL_MOTION.EXT_CTR.MOVEY THEN 
+			GVL_MOTION.EXT_CTR.MOVEY				:= FALSE;	
 			GVL_MOTION.yCon.Execute_HALT			:= FALSE;
 			fromY									:= TRUE;
 			state									:= 3;
 		
-		ELSIF GVL_MOTION.EXT_CTR.MOVEZ THEN 	
+		ELSIF GVL_MOTION.EXT_CTR.MOVEZ THEN 
+			GVL_MOTION.EXT_CTR.MOVEZ				:= FALSE;	
 			GVL_MOTION.zCon.Execute_HALT			:= FALSE;
 			fromZ									:= TRUE;
 			state									:= 4;
@@ -153,6 +154,7 @@ CASE state OF
 						GVL_MOTION.zCon.Execute_MABS		:= FALSE;
 						fromZ								:= FALSE;
 						GVL_MOTION.EXT_CTR.MOVEZ			:= FALSE;
+						GVL_MOTION.zCon.DM					:= FALSE;
 						state								:= 0;
 					END_IF
 				END_IF
